@@ -1,0 +1,247 @@
+CLEARSTART 11  |  WINDOWS 11 OPTIMIZATION
+Quick start  |  14 December 2026
+
+1. Extract the entire ZIP into a local folder you control. Review the plain-text
+   launcher and PowerShell script before first use, especially on managed PCs.
+2. Double-click Start-Optimizer.cmd as your regular Windows user. It checks the
+   script's SHA-256 and opens the interface in 64-bit Windows PowerShell 5.1.
+   For PowerShell 7 run pwsh.exe -NoProfile -STA -File .\Win11-Optimizer.ps1
+   from the extracted folder. The launcher always uses the built-in 5.1 host.
+   The console window belongs to the tool. Leave it open while working.
+3. Start with Overview > View full report. No changes are preselected. For a
+   slow sign-in, choose Task Manager > Startup apps and sort by Startup impact.
+   Review only programs you recognize. Keep backup and security tools running.
+4. Make a few changes at a time. Compare sign-in and application launch times
+   before and after. Test on one representative PC before wider use.
+
+Administrator rights are needed for service changes and Windows Update downloads
+or installations. Choose Open admin window on that page and check the Windows
+UAC prompt. An elevated window starts with no selections. Return to the standard
+window for apps and personal settings. Close the other window before moving files.
+
+WHAT YOU CAN CHANGE
+
+Overview
+  Measure load samples local processes for two seconds and ranks readable CPU
+  and memory users. Working sets can share memory. This is a brief snapshot,
+  so run it again while the PC is slow. The report lists startup registrations
+  and file names in both Startup folders. It never runs those files.
+
+Performance
+  Choose a device profile or a quick pick, then inspect the checked options.
+  Loading selections from a plain .txt file never applies them. Save choices
+  stores only option names. Options already set on this PC may be unavailable.
+
+  Laptop reduces effects, reopening of apps and folders, and background clips.
+  Workstation limits sign-in load, game recording and folder size lookups while
+  retaining thumbnail previews. It also shows file extensions and limits tips.
+  Virtual machine reduces redraws and thumbnail generation. Run inside a Windows
+  11 guest. The app does not change virtual hardware or integration services.
+
+  Reduce animations and transparency, limit app reopening at sign-in, turn off
+  background game recording, show file extensions or reduce Start suggestions.
+  App and folder reopening and recording are changed only when enabled. Effects
+  need a new sign-in. Windows builds and organization policies can override them.
+  Faster-looking transitions do not guarantee higher CPU, disk or game performance.
+
+Remove apps
+  Only named removable Microsoft Store packages for the current account are
+  eligible. Review News, Weather, Solitaire, Feedback Hub, Clipchamp, Phone Link
+  and standalone Copilot individually. Close the apps and back up local projects,
+  settings and saves. Type REMOVE only after checking the exact package list.
+  Local app data can be lost permanently. Reinstall available apps from Microsoft
+  Store > Library or search the Store. Data recovery is not guaranteed.
+  Other users, provisioning for future accounts, Windows components and classic
+  desktop programs are outside this action.
+
+Services
+  Disable Fax, downloaded maps, media library sharing or retail demonstration
+  only where unused by everyone. Missing, running and dependent services are
+  skipped. The script never force-stops or deletes services. Idle services often
+  have little impact. Newer PCs may have no Fax service.
+
+Get software
+  Select 7-Zip, Notepad++ or the stable Microsoft.PowerShell package. Alternatively
+  search, highlight a complete ID and click Use selected ID. Review installation
+  shows WinGet's publisher, version and installer details. Type the exact package
+  ID when prompted. Choosing Skip moves on without installing that package.
+  The version comes from WinGet at review time. It may be newer than the one on
+  your PC. The install requests that exact version. WinGet availability, pins,
+  architecture and policy can affect upgrades. PowerShell 7 runs alongside 5.1.
+
+  The optimizer uses the installed Microsoft-signed App Installer and checks the
+  configured winget source against https://cdn.winget.microsoft.com/cache.
+  It does not import remote scripts, change sources, bypass installer hashes
+  or accept package agreements automatically. Installers and dependencies come
+  from the publishers listed by WinGet. A valid hash cannot establish that an
+  application is safe. Check the ID, publisher, URL and any UAC prompts. Decline
+  unfamiliar software. Search terms are passed to WinGet. If the GUI cannot
+  handle a license prompt, use the interactive command below. If WinGet is
+  missing or outdated, update App Installer through Microsoft Store.
+
+Power plans
+  Select an existing plan and confirm with POWER. Changes can affect all users.
+  Switch back with Undo plan from the account that made the change. ClearStart
+  remembers the first original plan and checks for external changes.
+  Some devices only expose Balanced. Use Power mode for Windows efficiency and
+  performance settings. More performance can increase laptop heat and power use.
+  On a VM the host and hypervisor also determine available CPU resources.
+
+Windows tools
+  Open the relevant Windows controls for storage cleanup, drive optimization,
+  power, graphics, startup, background apps, indexing, gaming, bandwidth and
+  security. Actions taken in these tools are independent of ClearStart undo.
+
+Updates > WinGet
+  Check apps shows eligible app updates. Select an exact ID and choose Review
+  one to see installer details. Review all requires typing UPGRADE ALL and
+  rechecks the list. WinGet decides which updates are available when it runs.
+  It can skip pinned apps and unknown versions. Some installers may need UAC.
+  For a new license prompt, use the interactive command line. Check again
+  afterward for skipped or failed upgrades. Update Windows separately below.
+
+Microsoft Office
+  Choose language, edition and setup architecture (64-bit or 32-bit). Match
+  your license and any Office apps already installed. Use Download ISO or
+  Download & install. Type DOWNLOAD to start. Microsoft publishes offline .img
+  media. The tool checks the ISO header and saves the same bytes with .iso
+  extension under %LOCALAPPDATA%\Win11Optimizer\Office. Use Open folder to
+  find the files. Each download is several GB. Allow about 11 GB free and
+  use an NTFS volume. You can cancel during the transfer.
+
+  Download & install checks the saved file against the SHA-256 calculated
+  during transfer, mounts it read-only and verifies Microsoft's signature on
+  Setup. Type INSTALL to proceed. Follow the installer and sign in to activate
+  using your own license. If prompted to eject, wait for setup to finish before
+  typing EJECT. You can also eject the virtual DVD from File Explorer later.
+  Keep the downloaded ISO for reuse or remove it manually when finished.
+  A checksum checks for file changes. It does not replace publisher verification.
+  CDN links can change. If a link is unavailable, obtain the offline installer
+  from your Microsoft account. Business deployments may require your IT team
+  and the Office Deployment Tool. No Office license or installation media is
+  included in ClearStart.
+
+Updates > Windows Update
+  Check Windows lists applicable, non-hidden updates from the PC's configured Windows
+  Update source. In the administrator window, Download and Install updates each
+  run a fresh scan. Use R for recommended software, A for all eligible offers, or
+  comma-separated numbers for specific items. Review optional previews and drivers
+  individually. Different drivers can target the same device. Confirm by typing
+  DOWNLOAD or INSTALL. Review any new license terms before typing ACCEPT.
+
+  Download caches updates through Windows. Install downloads the selection first
+  and then processes eligible updates one at a time. Use Windows Settings for
+  feature upgrades, beta releases, firmware and updates needing user interaction.
+  Firmware and interactive updates can be downloaded only. Hidden or withheld
+  updates are not forced. Windows Update is separate from application upgrades.
+
+  Plug in laptops, save work and avoid running another update tool simultaneously.
+  The optimizer does not initiate a restart. Windows policy may schedule one.
+  Restart when required and rescan for remaining updates. Windows Update Agent
+  activity may appear only in Event Viewer > Windows Logs > System under
+  WindowsUpdateClient. Use the on-screen results to check for partial failures.
+
+UNDO AND TRUST
+
+  Undo preferences and Undo service changes appear when backups exist. Review
+  the list before restoring. Original states for changed items are stored under
+  Software\Win11Optimizer\V1 in HKEY_CURRENT_USER for preferences and
+  HKEY_LOCAL_MACHINE for services. Only fixed keys and known values are used.
+  The tool checks the live state before restoring and skips conflicts. Backups
+  are cleared per item on verified undo. No system restore point is created.
+  Undo does not reverse app removal, software installs or Windows updates.
+
+  This is unsigned source code. The launcher checks accidental changes against
+  the hash embedded in the same package. An attacker could replace both files.
+  Compare your ZIP against a trusted independent checksum before distributing it.
+  If execution is blocked, follow your organization's approved signing and
+  deployment process. Do not weaken execution policy or antivirus protections.
+
+  SHA-256 of the supplied Win11-Optimizer.ps1
+  968FD0EC042F6D84C5FA9C92103832EF5CED0D4DA168EF1E99C695BD8EA56EFC
+
+COMMAND LINE
+
+Use 64-bit Windows PowerShell 5.1 or PowerShell 7 in the extracted folder. The .ps1 works by
+itself. Without -Apply, change commands preview only. Search, upgrades and update scans
+are online. -WhatIf suppresses online queries and changes. Use one action per run.
+
+  powershell.exe -NoProfile -STA -File .\Win11-Optimizer.ps1
+  .\Win11-Optimizer.ps1 -Audit
+  .\Win11-Optimizer.ps1 -MeasureLoad
+  .\Win11-Optimizer.ps1 -Device Laptop
+  .\Win11-Optimizer.ps1 -Device Workstation
+  .\Win11-Optimizer.ps1 -Device VM
+  .\Win11-Optimizer.ps1 -PowerPlan List
+  .\Win11-Optimizer.ps1 -PowerPlan Balanced
+  .\Win11-Optimizer.ps1 -PowerPlan Undo
+  .\Win11-Optimizer.ps1 -Tune DragOutline,RestoreFolders,GameMode,IconsOnly,FolderTips
+  .\Win11-Optimizer.ps1 -Tune Transparency,Taskbar,Windows,RestartApps
+  .\Win11-Optimizer.ps1 -Tune Recording,Extensions,StartTips
+  .\Win11-Optimizer.ps1 -Undo
+  .\Win11-Optimizer.ps1 -RemoveApps News,Weather,Solitaire
+  .\Win11-Optimizer.ps1 -RemoveApps FeedbackHub,Clipchamp,PhoneLink,Copilot
+  .\Win11-Optimizer.ps1 -Search 'video player'
+  .\Win11-Optimizer.ps1 -Install '7zip,Notepad++,PowerShell' -Apply
+  .\Win11-Optimizer.ps1 -Install VideoLAN.VLC -Apply
+  .\Win11-Optimizer.ps1 -Upgrade List
+  .\Win11-Optimizer.ps1 -Upgrade 7zip.7zip
+  .\Win11-Optimizer.ps1 -Upgrade All
+  .\Win11-Optimizer.ps1 -Office Home2024 -Language en-us -DownloadOnly
+  .\Win11-Optimizer.ps1 -Office Business2024 -Language pt-pt -OfficeBitness 64
+  .\Win11-Optimizer.ps1 -Updates Scan
+
+  Supported editions are Home2024, Business2024 (Home & Business), Family365
+  (Personal or Family), Business365 and Enterprise365. Supported languages
+  are en-us, en-gb, pt-pt, pt-br, es-es, fr-fr, de-de, it-it, nl-nl, pl-pl,
+  ja-jp and zh-cn. The media source is officecdn.microsoft.com.
+  For -PowerPlan, use Balanced, HighPerformance, PowerSaver or a GUID from List.
+
+Preview service changes from either window. For machine changes use an elevated
+Windows PowerShell window. Commands below with -Apply can make real changes.
+
+  .\Win11-Optimizer.ps1 -DisableService Fax,MapsBroker,WMPNetworkSvc,RetailDemo
+  .\Win11-Optimizer.ps1 -UndoServices
+  .\Win11-Optimizer.ps1 -Updates Download -Apply
+  .\Win11-Optimizer.ps1 -Updates Install -Apply
+
+  For -Tune, -Device, -DisableService, -Undo and -UndoServices, adding -Apply explicitly
+  approves those changes in the console. App removal, WinGet installations and
+  Windows Update downloads or installations also require interactive responses.
+
+REFERENCES
+
+Independent implementation inspired by these projects. No project code or
+binaries are fetched when the optimizer starts.
+  https://github.com/TheBeardofKnowledge/TBOK-Win11Optimizer
+  https://github.com/semazurek/ET-Optimizer
+  https://github.com/Raphire/Win11Debloat
+  https://github.com/ChrisTitusTech/winutil
+  https://github.com/SanAkhGIT/WindowsOptimizer
+  https://github.com/vacpp/windows11
+  https://github.com/memstechtips/Winhance
+  https://github.com/farag2/Sophia-Script-for-Windows
+  https://github.com/builtbybel/FluentTweaker
+
+Microsoft documentation
+  https://learn.microsoft.com/en-us/windows/package-manager/winget/upgrade
+  https://support.microsoft.com/en-us/office/lifecycle/officeinstall/use-the-office-offline-installer
+  https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options
+  https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings
+  https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/remote-desktop-services-vdi-optimize-configuration
+  https://support.microsoft.com/en-us/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows
+  https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-common
+  https://learn.microsoft.com/en-us/windows/apps/develop/settings/settings-windows-11
+  https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+  https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage
+  https://learn.microsoft.com/en-us/windows/package-manager/winget/install
+  https://learn.microsoft.com/en-us/windows/package-manager/winget/source
+  https://learn.microsoft.com/en-us/windows/win32/wua_sdk/portal-client
+  https://learn.microsoft.com/en-us/windows/win32/api/wuapi/nf-wuapi-iupdatesearcher-search
+  https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies
+
+LICENSE
+
+ClearStart 11 is distributed under the MIT License and provided as is, without
+warranty of any kind. See LICENSE. Microsoft software, Office media and other
+third-party products remain subject to their own licenses.

@@ -1,0 +1,6 @@
+*.iso
+*.img
+*.partial
+*.zip
+*.log
+.vscode/
