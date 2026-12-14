@@ -2,6 +2,9 @@
 /Win11-Optimizer.ps1 -text
 /Start-Optimizer.cmd -text
 /Quick-Start.txt -text
+/LICENSE text eol=lf
+*.yml text eol=lf
+/build/*.ps1 text eol=lf
 *.png binary
 *.md text eol=lf
 /tests/*.ps1 text eol=lf

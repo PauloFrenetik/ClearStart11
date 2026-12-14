@@ -1068,6 +1068,21 @@ function Show-ResourceUse {
 
 
 # All visuals are local WPF controls. No remote resources or third-party UI libraries.
+function New-UiWorker {
+    param([Management.Automation.Language.ScriptBlockAst]$EntryAst, [hashtable]$Options)
+    # Windows has already authorized the script in the interactive host. A second
+    # file invocation in a hostless runspace could ask an unanswerable trust question.
+    # Bind fresh instances of the loaded code to this worker. Never parse UI text.
+    $dispatch = { param([scriptblock]$Entry, [hashtable]$Values) & $Entry @Values }
+    $job = [PowerShell]::Create()
+    try {
+        [void]$job.AddCommand('Microsoft.PowerShell.Core\Invoke-Command').
+            AddParameter('ScriptBlock', $dispatch.Ast.GetScriptBlock()).
+            AddParameter('ArgumentList', @($EntryAst.GetScriptBlock(), $Options))
+        return $job
+    } catch { $job.Dispose(); throw }
+}
+
 function Show-Optimizer([string]$InitialPage) {
     if ([Threading.Thread]::CurrentThread.ApartmentState -ne 'STA') {
         throw 'Use pwsh.exe or powershell.exe with -NoProfile -STA -File .\Win11-Optimizer.ps1'
@@ -1679,7 +1694,7 @@ function Show-Optimizer([string]$InitialPage) {
 
 
     # A worker runspace keeps Windows responsive while WinGet or Windows Update runs.
-    # It runs this same local script with bound parameters, never generated commands.
+    # Check the locked file before each action, including read-only requests.
     function Invoke-UiTask($Title, [hashtable]$Options) {
         if ($null -ne $ui.Job) { return }
         if ((Get-FileHash -LiteralPath $scriptFile -Algorithm SHA256).Hash -cne $ui.Hash) {
@@ -1691,11 +1706,15 @@ function Show-Optimizer([string]$InitialPage) {
             Question = ''; Answer = ''; Downloading = $false; StopDownload = $false; Percent = 0
         })
         $Options.UiChannel = $ui.Channel
-        $job = [PowerShell]::Create()
+        $job = $null
         try {
-            [void]$job.AddCommand($scriptFile).AddParameters($Options)
+            $job = New-UiWorker -EntryAst $entryAst -Options $Options
             $ui.Handle = $job.BeginInvoke()
-        } catch { $job.Dispose(); throw }
+        } catch {
+            if ($job) { $job.Dispose() }
+            $ui.Channel.Ready.Dispose()
+            throw
+        }
         $ui.Job = $job
         $ui.Title = $Title
         $ui.Nav.IsEnabled = $false
@@ -1914,6 +1933,7 @@ function Show-Optimizer([string]$InitialPage) {
 $mode = $PSCmdlet.ParameterSetName
 if ($Gui -or $mode -eq 'Gui') {
     if ($WhatIfPreference) { Write-Note 'What if: open the optimizer window.'; return }
+    $entryAst = $MyInvocation.MyCommand.ScriptBlock.Ast
     # Deny edits and replacement while the UI or its worker runspaces use this file.
     $guard = [IO.File]::Open($scriptFile, 'Open', 'Read', 'Read')
     try { Show-Optimizer -InitialPage $Page } finally { $guard.Dispose() }

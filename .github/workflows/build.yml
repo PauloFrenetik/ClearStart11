@@ -1,0 +1,33 @@
+name: Test and package ClearStart 11
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Test Windows PowerShell 5.1
+        shell: powershell
+        run: .\tests\Run-Tests.ps1
+      - name: Test PowerShell 7
+        shell: pwsh
+        run: .\tests\Run-Tests.ps1
+      - name: Check release pins and build portable ZIP
+        shell: pwsh
+        run: .\build\New-PortableZip.ps1 -Destination .\dist
+      - name: Save unsigned ZIP and SHA-256
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ClearStart11-unsigned
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14

@@ -19,6 +19,27 @@ or installations. Choose Open admin window on that page and check the Windows
 UAC prompt. An elevated window starts with no selections. Return to the standard
 window for apps and personal settings. Close the other window before moving files.
 
+FIRST LAUNCH
+
+  Compare the ZIP with the SHA-256 on the GitHub release page. In PowerShell,
+  from the download folder, run Get-FileHash .\ClearStart11-v1.0.1.zip
+  and review the files before running them. Stop if anything differs.
+
+  PowerShell can ask you whether to run downloaded scripts. Choose Run once
+  only if you trust this copy and your policy allows it. In v1.0.1 the app
+  uses the already loaded code for background work. Opening an administrator
+  window starts a separate session and may prompt again. If your PC requires
+  a signed script, follow your administrator's deployment process.
+
+  Release and signing policy
+  https://github.com/PauloFrenetik/ClearStart11#code-signing-policy
+  Privacy
+  https://github.com/PauloFrenetik/ClearStart11/blob/main/PRIVACY.md
+
+  To remove this portable tool, undo any desired changes, close its windows
+  and delete the extracted folder. Programs you installed remain installed.
+  Remove those separately from Settings > Apps > Installed apps.
+
 WHAT YOU CAN CHANGE
 
 Overview
@@ -158,7 +179,7 @@ UNDO AND TRUST
   deployment process. Do not weaken execution policy or antivirus protections.
 
   SHA-256 of the supplied Win11-Optimizer.ps1
-  968FD0EC042F6D84C5FA9C92103832EF5CED0D4DA168EF1E99C695BD8EA56EFC
+  AC742240DDB13C61B42D56ABBB9B094F12737D21E0B4438722023BBB8DFE521C
 
 COMMAND LINE
 

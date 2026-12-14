@@ -2,7 +2,7 @@
 
 ClearStart 11 is a free, open-source Windows 11 optimizer for reviewing startup apps and cleanup options. It combines reversible desktop and sign-in tuning, WinGet app updates and a Microsoft Office installer in a single PowerShell utility. Start with a local report, then choose changes in the graphical interface or on the command line.
 
-[Download the latest release](https://github.com/PauloFrenetik/ClearStart11/releases/latest) · [Quick start](Quick-Start.txt) · [MIT License](LICENSE)
+[Download the latest release](https://github.com/PauloFrenetik/ClearStart11/releases/latest) · [Quick start](Quick-Start.txt) · [Code signing policy](#code-signing-policy) · [Privacy](PRIVACY.md) · [MIT License](LICENSE)
 
 ![ClearStart 11 device profiles and performance selections](docs/performance.png)
 
@@ -15,7 +15,21 @@ ClearStart 11 is a free, open-source Windows 11 optimizer for reviewing startup 
 
 Use **64-bit Windows PowerShell 5.1** or **PowerShell 7** on Windows 11. The launcher uses the built-in Windows PowerShell. To use PowerShell 7, run `pwsh.exe -NoProfile -STA -File .\Win11-Optimizer.ps1`. The admin window and older Appx modules can still use Windows PowerShell 5.1. The interface uses Windows Presentation Foundation. WinGet features require Microsoft's [App Installer](https://learn.microsoft.com/en-us/windows/package-manager/winget/). If script execution is blocked, follow your organization's [PowerShell policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1).
 
-See [Quick Start](Quick-Start.txt) for detailed instructions and recovery options.
+### If Windows asks whether to run the script
+
+The current release is unsigned. Compare the ZIP with the SHA-256 on the release page using `Get-FileHash .\ClearStart11-v1.0.1.zip -Algorithm SHA256`. Review the extracted files. If you trust them and your policy allows it, choose **Run once** at the initial PowerShell prompt. On v1.0.1 the app reuses that session's loaded code for background work. Opening an administrator window starts a separate session.
+
+If PowerShell reports that the downloaded script is unsigned, check the [Microsoft guidance on reviewing downloaded scripts](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/unblock-file). On managed devices, follow IT policy. ClearStart never unblocks files, installs certificates or changes execution policy.
+
+See [Quick Start](Quick-Start.txt) for detailed instructions and recovery options. To remove the portable tool, first restore any desired settings, close its windows and delete the extracted folder. Uninstall programs you chose to install separately in **Settings → Apps → Installed apps**. Deleting the tool leaves those programs, updates, backups and any Office downloads intact.
+
+## Code signing policy
+
+**v1.0.0 and v1.0.1 are unsigned.** ClearStart 11 is seeking free open-source signing through [SignPath.io](https://signpath.io/) and [SignPath Foundation](https://signpath.org/). The Foundation has not approved the project for signing. No existing release carries its signature.
+
+The repository owner [PauloFrenetik](https://github.com/PauloFrenetik) is the author, reviewer of external changes and designated release approver. Signed releases require multi-factor authentication, a verified [GitHub Actions build](https://github.com/PauloFrenetik/ClearStart11/actions/workflows/build.yml) of reviewed source and manual approval of each signing request.
+
+Only the project's own PowerShell script is in scope. Release notes will identify any signed script and publisher. A SHA-256 digest checks file integrity. To check a publisher, use `Get-AuthenticodeSignature .\Win11-Optimizer.ps1` and inspect the status and signing certificate. See the [privacy policy](PRIVACY.md) for data handling and external services.
 
 ## What you can do
 
@@ -90,6 +104,8 @@ Review the [test runner](tests/Run-Tests.ps1) before running it in Windows Power
 ```powershell
 .\tests\Run-Tests.ps1
 ```
+
+Reproduce the portable unsigned release on Windows with PowerShell 7 from a clean checkout of the matching tag. Run `pwsh -NoProfile -File .\build\New-PortableZip.ps1 -Destination .\dist` and compare the resulting checksum with the release.
 
 Microsoft documents [PC performance tuning](https://support.microsoft.com/en-us/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows), [WinGet upgrades](https://learn.microsoft.com/en-us/windows/package-manager/winget/upgrade), the [Windows Update Agent](https://learn.microsoft.com/en-us/windows/win32/wua_sdk/portal-client) and [offline Office installation](https://support.microsoft.com/en-us/office/lifecycle/officeinstall/use-the-office-offline-installer).
 

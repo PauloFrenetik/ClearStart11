@@ -1,0 +1,67 @@
+name: Prepare ClearStart 11 release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release number (e.g. 1.1.0)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  sign:
+    if: github.repository == 'PauloFrenetik/ClearStart11' && github.ref == 'refs/heads/main'
+    environment: release-signing
+    runs-on: windows-latest
+    timeout-minutes: 50
+    env:
+      VERSION: ${{ inputs.version }}
+      CERT_FINGERPRINT: ${{ vars.SIGNPATH_CERT_SHA256 }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Check release inputs and run offline tests
+        shell: pwsh
+        run: |
+          if ($env:VERSION -notmatch '\A[0-9]+\.[0-9]+\.[0-9]+\z') { throw 'Invalid version.' }
+          if ($env:CERT_FINGERPRINT -notmatch '\A[a-f0-9]{64}\z') { throw 'Missing or invalid certificate fingerprint.' }
+          ./tests/Run-Tests.ps1
+      - name: Test Windows PowerShell
+        shell: powershell
+        run: ./tests/Run-Tests.ps1
+      - name: Upload the reviewed source file
+        id: source
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned-script
+          path: Win11-Optimizer.ps1
+          if-no-files-found: error
+      - name: Request manual approval in SignPath
+        uses: SignPath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_CONFIGURATION_SLUG }}
+          github-artifact-id: ${{ steps.source.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 2100
+          output-artifact-directory: ${{ runner.temp }}/signed
+      - name: Check signature and package the release
+        shell: pwsh
+        run: |
+          if ((git rev-parse HEAD) -cne $env:GITHUB_SHA) { throw 'Unexpected revision.' }
+          git diff --exit-code HEAD --
+          if ($LASTEXITCODE) { throw 'Tracked files changed during the build.' }
+          ./signing/New-Release.ps1 -Version $env:VERSION -CertificateSha256 $env:CERT_FINGERPRINT -SignedFile "$env:RUNNER_TEMP/signed/Win11-Optimizer.ps1" -OutputDirectory "$env:RUNNER_TEMP/package"
+      - name: Stage ZIP and checksum for human review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-candidate
+          path: ${{ runner.temp }}/package/*.zip*
+          if-no-files-found: error

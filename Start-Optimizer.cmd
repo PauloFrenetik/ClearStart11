@@ -4,7 +4,7 @@ title ClearStart 11
 rem Use Windows' own PowerShell modules in this launcher process only.
 set "PSModulePath=%SystemRoot%\System32\WindowsPowerShell\v1.0\Modules"
 set "OptimizerFile=%~dp0Win11-Optimizer.ps1"
-set "OptimizerHash=968FD0EC042F6D84C5FA9C92103832EF5CED0D4DA168EF1E99C695BD8EA56EFC"
+set "OptimizerHash=AC742240DDB13C61B42D56ABBB9B094F12737D21E0B4438722023BBB8DFE521C"
 set "WinPS=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
 if exist "%SystemRoot%\Sysnative\WindowsPowerShell\v1.0\powershell.exe" set "WinPS=%SystemRoot%\Sysnative\WindowsPowerShell\v1.0\powershell.exe"
 echo Checking the local optimizer script...
@@ -12,7 +12,8 @@ echo Checking the local optimizer script...
 if errorlevel 1 (
     echo.
     echo The optimizer could not start or reported an error. Read the message above.
-    echo Keep the original files together. See Quick-Start.txt for policy and integrity checks.
+    echo Keep the original files together. If PowerShell blocked this download,
+    echo see Quick-Start.txt under First launch. Do not lower your execution policy.
     pause
     exit /b 1
 )
